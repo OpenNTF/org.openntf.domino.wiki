@@ -1,4 +1,4 @@
-![New Hotness](http://youtube.googleapis.com/v/ha-uagjJQ9k&start=14&end=27&version=3&autoplay=1)
+[What about .recycle()?](http://youtube.googleapis.com/v/ha-uagjJQ9k&start=14&end=27&version=3&autoplay=1)
 
 If you're reading this, you're probably asking yourself "self, how the heck can the OpenNTF.domino team recycle objects AFTER they have been garbage collected? That's unpossible!"
 
