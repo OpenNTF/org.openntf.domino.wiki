@@ -8,7 +8,7 @@ The key to the solution is a feature introduced in Java 1.2 called a PhantomRefe
 
 What's useful about them, then? If the .get() always returns null, then there's nothing to process!
 
-Well, they get useful when you extend them. If you extend a PhantomReference to hold other metadata about it's refferant, THEN you can do all kinds of interesting things.
+Well, they get useful when you extend them. If you extend a PhantomReference to hold other metadata about its refferant, THEN you can do all kinds of interesting things.
 
 In the case of the OpenNTF.domino API, all wrapper objects are extended from org.openntf.domino.impl.Base. When you construct a Base, you pass it the lotus.domino object you're wrapping. At that time, it also creates a DominoReference, which is an extension of PhantomReference. The Reference is then added to a placeholder in the DominoReferenceQueue. This reference ALSO contains a field with the original lotus.domino object.
 
