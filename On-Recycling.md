@@ -22,4 +22,14 @@ But WHEN do we actually check the queue and recycle what's in it? It has to be o
 
 Does that slow down the creation of new wrapper objects? Absolutely. Is it worth it? In our experience, yes. The entire principle of garbage collection is occassional sacrifice of speed for automated memory management, and this API is no different. In practical reality, the cost is negligible, as draining a queue with even a few thousand objects in it results in imperceptable pauses.
 
-If you'd read this far, and you're very familiar with the lotus.domino API, you're thinking of a great big "GOTCHA!" lurking in the background: that C++ handles to the same object are reused inside a thread. And right you are. We'll post another page soon detailing how that issue is taken care of with another reference layer.
+If you'd read this far, and you're very familiar with the lotus.domino API, you're thinking of a great big "GOTCHA!" lurking in the background: that C++ handles to the same object are reused inside a thread. And right you are. So how do we deal with that?
+
+Let's take an example. Let's say in one part of your code, you go to database foo.nsf, and you get a document by the noteid "1234." While processing that document, another part of your code also gets a document from foo.nsf, and it happens to have noteid "1234." Even though you have two entirely distinct Java objects, the underlying Session recognizes that they are the same object in the core API, and simply builds another reference to the same C++ handle.
+
+But as it turns out, this handle is really just an identifier. In this case, it's a Java long. So you end up with two Java objects that both have the same id. And with a bit of reflection trickery, you can find out what this id is.
+
+How does this help us in managing .recycle()? What we need to make sure is that if we get a Java Document with an id of 123L, and a completely different Java Document also with id 123L, we can't recycle one of them while the other is still in use. So to do this we keep a reference map, with the long as the key, and an AtomicInteger as the value which we increment each time we encapsulate an underlying lotus.domino object, and decrement each time we dispose of the PhantomReference to that encapsulation. When the counter reaches 0, then we know it's okay to .recycle() the lotus.domino object.
+
+Most of the time, the counter never goes past 1. It's only when we are doing unusual patterns like iterating over a DocumentCollection and placing Documents that meet some criteria into a Map that we end up with multiple references to the same object. But that's not a problem for the M1 implementation. It handles the counter just fine.
+
+In M1, where things tend to go wrong is with 
