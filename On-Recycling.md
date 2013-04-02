@@ -32,4 +32,10 @@ How does this help us in managing .recycle()? What we need to make sure is that 
 
 Most of the time, the counter never goes past 1. It's only when we are doing unusual patterns like iterating over a DocumentCollection and placing Documents that meet some criteria into a Map that we end up with multiple references to the same object. But that's not a problem for the M1 implementation. It handles the counter just fine.
 
-In M1, where things tend to go wrong is with 
+In M1, where things tend to go wrong with auto-recycling is when you share Sessions across threads. If you do that, then if separate threads access the same underlying API object, they get the same C++ handle. So returning to our earlier example, if Thread 1 gets document 1234 from foo.nsf, and while it holds a reference to it, Thread 2 also gets document 1234 from foo.nsf, then they get the same handle. But now Thread 1 **can't** recycle the handle, even if there are no longer any references to it, because if it does, then Thread 2 will get the error "Object has been removed or recycled." Even worse, if Thread 1 is finished with the object, and then Thread 2 is finished with the object, Thread 2 can't recycle it either, because the handle must be released on the same thread where it was created. So Thread 1 has to wait for all other threads sharing the same Session to be finished with the handle and only then can it recycle it.
+
+Automating this process isn't really conceptually difficult, but it is expensive. The Session has to maintain a synchronized Map of the handles, and all threads sharing that Session must be joined, and none of them can be allowed to finish until all other threads have had their references to those handles garbage collected. This slows down processes like DocumentIterators dramatically.
+
+For the M1 release, support for multi-threaded auto-recycling with shared Sessions is fragile. The OpenNTF team recommends that if you do choose to create threads with shared Sessions, you avoid having them process the same databases concurrently. At the present time, the results are unpredictable. (And when it goes wrong, it crashes servers.)
+
+Time permitting, we hope to create a shared Session ThreadPool manager that can better manage this style of development.
