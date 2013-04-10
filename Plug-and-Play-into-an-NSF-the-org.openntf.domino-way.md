@@ -8,12 +8,17 @@ The latest Git repository holds four projects:
 If you have already downloaded the repository, you just need to import the three new projects into Eclipse.
 
 First off, if you build, you may find some errors. That's because Eclipse sees org.openntf.domino as a forbidden package and throws errors. Two easy steps will rectify that:
+
 1. Select **Window > Preferences** and in the tree navigation go to **Java > Compiler > Errors/Warnings**. Now in the **Deprecated and restricted API** section (you may need to collapse the current section or scroll down a long way!) change the option for **Forbidden reference (access rules)** to _Warning_.
+
 2. Build All (or at least the org.openntf.domino.xsp package).
 
 Now you're ready to just update the update site. If you haven't done that before, it's really easy, especially as the site.xml is already configured.
+
 1. Go to org.openntf.domino.xsp.update and open site.xml.
+
 2. Click the _Build All_ button.
+
 3. Right-click on org.openntf.domino.xsp.update and select _Export..._. Export using the _File System_ option and click _Next_. Select your desired location and click _Finish_.
 
 You now have an update site ready for installation into Domino or Designer. Install the same way you would normally (Chapter 2 of XPages Extension Library, if in any doubt).
