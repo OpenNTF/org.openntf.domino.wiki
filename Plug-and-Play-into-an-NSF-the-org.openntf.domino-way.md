@@ -37,3 +37,5 @@ Now you just need to put the jar file in a location accessible to your Domino se
 * For the Domino server, that the server's <Domino install path>/jvm/lib/ext folder (Windows file structure).
 
 I restarted my server - not a problem because I'm running a local development server. At the very least you'll need to issue a _restart task http_ command to the server to load the OSGi plugin.
+
+But because Nathan has made the plugin global, it's automatically available for any NSF on the server. No need to add it into the xsp.properties.
