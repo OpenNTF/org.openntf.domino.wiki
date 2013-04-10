@@ -28,7 +28,7 @@ Right-click on the src folder of the org.openntf.domino project and choose _Expo
 Select your desired location and click _Finish_.
 
 Now you just need to put the jar file in a location accessible to your Domino server and Designer.
-* For Designer, that's your PC's <Notes install path>\jvm\lib folder.
-* For the Domino server, that the server's <Domino install path>\jvm\lib folder (Windows file structure).
+* For Designer, that's your PC's <Notes install path>/jvm/lib/ext folder.
+* For the Domino server, that the server's <Domino install path>/jvm/lib/ext folder (Windows file structure).
 
 I restarted my server - not a problem because I'm running a local development server. At the very least you'll need to issue a _restart task http_ command to the server to load the OSGi plugin.
