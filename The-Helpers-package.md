@@ -9,3 +9,7 @@ If you want to synchronize a collection of source documents, you can create one 
 The DocumentScanner is a stateful utility that builds Maps from the contents of each document that it processes. This is useful in finding every individual word contained in any item in any collection of Documents. Once the Scanner has processed a collection of documents, it has a getFieldTokenMap() method that returns a Map<String, Set<String>> of all the unique words in each individual field. It also has a getTokenFreqMap() method that returns a Map<String, Integer> representing each unique word across all fields in all the documents, with a counter indicating the number of times that word was seen.
 
 These helpers are intend both to be used and to provide concrete implementations of common patterns using the implementation provided in the openntf.domino API.
+
+M2 adds two more helper classes: DocumentComparator and Formula. DocumentComparator has been provided courtesy of Michael Zischeck and is detailed [here](http://in-mood.blogspot.com/2013/04/indip-sort-document-collection-in-java.html) 
+
+Formula is a helper class for processing @Formulas. Provides syntax validation & auto-type conversion of results.
