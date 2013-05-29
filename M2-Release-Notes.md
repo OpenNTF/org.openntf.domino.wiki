@@ -1,5 +1,3 @@
-DRAFT
-
 ##  Added features of M2 - Operational
 
 **org.openntf.domino.transactions**
