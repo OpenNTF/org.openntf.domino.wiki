@@ -14,6 +14,7 @@
 * [Teaser]  (http://nathantfreeman.wordpress.com/2013/03/21/org-openntf-domino/)
 * [M1 release announcement] (http://nathantfreeman.wordpress.com/2013/04/02/no-april-fools-joke-m1-is-released/)
 * [org.openntf.domino.transactions.DatabaseTransaction] (http://nathantfreeman.wordpress.com/2013/04/05/org-openntf-domino-transactions-databasetransaction/)
+* [A funny thing happened on the way to the webinar] (http://nathantfreeman.wordpress.com/2013/07/03/a-funny-thing-happened-on-the-way-to-the-openntf-webinar/)
 
 ## Jesse Gallagher
 * [We have the technology] (http://frostillic.us/f.nsf/posts/we-have-the-technology--the-org.openntf.domino-api)
