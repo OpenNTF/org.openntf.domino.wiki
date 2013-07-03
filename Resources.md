@@ -9,6 +9,10 @@
 * [OpenNTF Project demo] (http://www.youtube.com/watch?v=8tgabEYBB1w)
 * [OpenNTF Webinar] (http://www.youtube.com/watch?v=g-u2IEEPAfM)
 
+# Webinar Resources:
+* [Webinar Slides](https://github.com/OpenNTF/org.openntf.domino/blob/nathan/misc/OpenNTFDominoWebinar.pdf?raw=true)
+* [Code snippets in example](http://openntf.org/XSnippets.nsf/snippet.xsp?id=openntf-domino-api-webinar-sample-snippets)
+
 # Articles about the project:
 ## Nathan T. Freeman
 * [Teaser]  (http://nathantfreeman.wordpress.com/2013/03/21/org-openntf-domino/)
