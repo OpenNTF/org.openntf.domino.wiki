@@ -1,32 +1,32 @@
 # Project Links
-[OpenNTF Project](http://www.openntf.org/internal/home.nsf/project.xsp?action=openDocument&name=OpenNTF%20Domino%20API)
-[Online JavaDoc] (http://domino1.qtzar.com/org.openntf.domino/index.html)
-[Demo Database project on GitHub] (https://github.com/paulswithers/org.openntf.domino.demo)
+* [OpenNTF Project](http://www.openntf.org/internal/home.nsf/project.xsp?action=openDocument&name=OpenNTF%20Domino%20API)
+* [Online JavaDoc] (http://domino1.qtzar.com/org.openntf.domino/index.html)
+* [Demo Database project on GitHub] (https://github.com/paulswithers/org.openntf.domino.demo)
 
 # Videos:
-[Deploying for XPages] (http://www.youtube.com/watch?v=6j9nHOPg-FA)
-[Preview of the Demo Database (old)] (http://www.youtube.com/watch?v=IH8T-RvyFz8)
-[OpenNTF Project demo] (http://www.youtube.com/watch?v=8tgabEYBB1w)
-[OpenNTF Webinar] (http://www.youtube.com/watch?v=g-u2IEEPAfM)
+* [Deploying for XPages] (http://www.youtube.com/watch?v=6j9nHOPg-FA)
+* [Preview of the Demo Database (old)] (http://www.youtube.com/watch?v=IH8T-RvyFz8)
+* [OpenNTF Project demo] (http://www.youtube.com/watch?v=8tgabEYBB1w)
+* [OpenNTF Webinar] (http://www.youtube.com/watch?v=g-u2IEEPAfM)
 
 # Articles about the project:
 ## Nathan T. Freeman
-[Teaser]  (http://nathantfreeman.wordpress.com/2013/03/21/org-openntf-domino/)
-[M1 release announcement] (http://nathantfreeman.wordpress.com/2013/04/02/no-april-fools-joke-m1-is-released/)
-[org.openntf.domino.transactions.DatabaseTransaction] (http://nathantfreeman.wordpress.com/2013/04/05/org-openntf-domino-transactions-databasetransaction/)
+* [Teaser]  (http://nathantfreeman.wordpress.com/2013/03/21/org-openntf-domino/)
+* [M1 release announcement] (http://nathantfreeman.wordpress.com/2013/04/02/no-april-fools-joke-m1-is-released/)
+* [org.openntf.domino.transactions.DatabaseTransaction] (http://nathantfreeman.wordpress.com/2013/04/05/org-openntf-domino-transactions-databasetransaction/)
 
 ## Jesse Gallagher
-[We have the technology] (http://frostillic.us/f.nsf/posts/we-have-the-technology--the-org.openntf.domino-api)
-[M1 release] (frostillic.us/f.nsf/posts/release-m1-of-org.openntf.domino)
+* [We have the technology] (http://frostillic.us/f.nsf/posts/we-have-the-technology--the-org.openntf.domino-api)
+* [M1 release] (frostillic.us/f.nsf/posts/release-m1-of-org.openntf.domino)
 
 ## Paul Withers
-[Teaser] (http://www.intec.co.uk/beginners-guide-to-the-java-debugger-and-tips-from-using-it-and-a-teaser/)
-[A New Hope for Java Developers] (http://www.intec.co.uk/org-openntf-domino-a-new-hope-for-java-developers/)
-[Update between M1 and M2] (http://www.intec.co.uk/update-on-org-openntf-domino/)
+* [Teaser] (http://www.intec.co.uk/beginners-guide-to-the-java-debugger-and-tips-from-using-it-and-a-teaser/)
+* [A New Hope for Java Developers] (http://www.intec.co.uk/org-openntf-domino-a-new-hope-for-java-developers/)
+* [Update between M1 and M2] (http://www.intec.co.uk/update-on-org-openntf-domino/)
 [M2 release and demo database] (http://www.intec.co.uk/org-openntf-domino-m2-release-and-demo-database/)
 
 ## Tim Tripcony
-[Taking the scary out of Java in XPages] (http://www.timtripcony.com/blog.nsf/d6plinks/TTRY-95Z8MX)
+* [Taking the scary out of Java in XPages] (http://www.timtripcony.com/blog.nsf/d6plinks/TTRY-95Z8MX)
 
 ## OpenNTF
 [Announcement of Appathon winners] (http://www.openntf.org/blogs/openntf.nsf/d6plinks/NHEF-99399G)
