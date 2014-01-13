@@ -1,3 +1,5 @@
+Note: this architecture was inspired by [DigestSearch](http://www.ibm.com/developerworks/lotus/library/digestsearch/) by Andrei Kouvchinnikov
+
 Currently in the nathan branch of the OpenNTF API is a new set of classes as part of the org.openntf.domino.big.impl package. (The .big package is intended for dealing with data sets across multiple NSFs) These classes are IndexDatabase, IndexQuery, IndexHit and IndexResults. Here's how it works...
 
 The IndexDatabase is a Java class that holds a reference to an org.openntf.domino.Database object. That Database is presumed to have two basic views that show two kinds of documents: Db documents and Term documents. These views a extremely simple, each having only one column that displays a key value in ascending order. If the views are not present the first time the IndexDatabase is used, they are added automatically.
