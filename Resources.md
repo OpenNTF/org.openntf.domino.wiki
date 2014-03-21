@@ -1,7 +1,7 @@
 # Project Links
 * [OpenNTF Project](http://www.openntf.org/internal/home.nsf/project.xsp?action=openDocument&name=OpenNTF%20Domino%20API)
 * [Online JavaDoc] (http://domino1.qtzar.com/org.openntf.domino/index.html)
-* [Demo Database project on GitHub] (https://github.com/paulswithers/org.openntf.domino.demo)
+* [Demo Database project on GitHub] (https://github.com/paulswithers/org.openntf.domino-Demo-Database)
 
 # Videos:
 * [Deploying for XPages] (http://www.youtube.com/watch?v=6j9nHOPg-FA)
