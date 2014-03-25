@@ -16,12 +16,14 @@ The IDominoListener interface expects code in two methods:
 getEventTypes does what it says on the tin: it provides a List of EnumEvents. That can be any kind of List but an ArrayList should be sufficient. The list of available event types are held in an Enum - a restricted list of options that provides typeahead and validation - called Events. It can be found in the source code in org.openntf.domino.ext.Database. (If listeners are implemented at other levels, they may be held at other levels as well).
 
 Let's have a look at some code:
-```	public List<EnumEvent> getEventTypes() {
-		ArrayList<EnumEvent> eventList = new ArrayList<EnumEvent>();
-		eventList.add(Events.AFTER_CREATE_DOCUMENT);
-		eventList.add(Events.AFTER_UPDATE_DOCUMENT);
-		return eventList;
-	}```
+```	
+public List<EnumEvent> getEventTypes() {
+	ArrayList<EnumEvent> eventList = new ArrayList<EnumEvent>();
+	eventList.add(Events.AFTER_CREATE_DOCUMENT);
+	eventList.add(Events.AFTER_UPDATE_DOCUMENT);
+	return eventList;
+}
+```
 So the code just creates the ArrayList and adds each event to be registered against for a database.
 
 ### eventHappened
