@@ -29,6 +29,11 @@
 * [A New Hope for Java Developers] (http://www.intec.co.uk/org-openntf-domino-a-new-hope-for-java-developers/)
 * [Update between M1 and M2] (http://www.intec.co.uk/update-on-org-openntf-domino/)
 [M2 release and demo database] (http://www.intec.co.uk/org-openntf-domino-m2-release-and-demo-database/)
+* [Session slides from ICON UK] (http://www.intec.co.uk/session-slides-from-icon-uk-and-openntf-domino-api-demo-database/)
+* [The Name Picker, Readers / Authors Fields and Helper Methods] (http://www.intec.co.uk/the-name-picker-readers-authors-fields-and-openntf-domino-api-helper-methods/)
+* [UserScope in the API] (http://www.intec.co.uk/sessions-logout-sessionscope-and-userscope/)
+* [Engage and Picker Data Sources] (http://www.intec.co.uk/speaking-at-engage-ug/)
+* [Slides from Engage 2014] (http://www.intec.co.uk/slides-from-openntf-domino-api-session-at-engage/)
 
 ## Tim Tripcony
 * [Taking the scary out of Java in XPages] (http://www.timtripcony.com/blog.nsf/d6plinks/TTRY-95Z8MX)
