@@ -34,6 +34,7 @@
 * [UserScope in the API] (http://www.intec.co.uk/sessions-logout-sessionscope-and-userscope/)
 * [Engage and Picker Data Sources] (http://www.intec.co.uk/speaking-at-engage-ug/)
 * [Slides from Engage 2014] (http://www.intec.co.uk/slides-from-openntf-domino-api-session-at-engage/)
+* [getApiPath()] (http://www.intec.co.uk/database-getapipath-one-of-the-hidden-gems-of-openntf-domino-api/)
 
 ## Tim Tripcony
 * [Taking the scary out of Java in XPages] (http://www.timtripcony.com/blog.nsf/d6plinks/TTRY-95Z8MX)
