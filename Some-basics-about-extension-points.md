@@ -5,7 +5,8 @@ To get an extension point, you must query the extension registry.
 Example:  
 
     IExtensionRegistry registry= Platform.getExtensionRegistry();  
-    IConfigurationElement[] arr= registry.getConfigurationElementsFor("com.ibm.commons.Extension");
+    IConfigurationElement[] arr= 
+        registry.getConfigurationElementsFor("com.ibm.commons.Extension");
 
 Now you have an array of IConfigurationElements. The element contains the XML data that are defined in the plugin.xml (in a format specified by a schema.xsd of the extension point).
 See [here](http://help.eclipse.org/helios/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fcore%2Fruntime%2FIConfigurationElement.html) for more details.  
