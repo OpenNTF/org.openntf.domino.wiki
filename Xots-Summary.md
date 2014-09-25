@@ -4,7 +4,7 @@
 
 **XotsAbstractScheduledTasklet** also extends XotsBaseTasklet and allows schedules to be set and retrieved. Extend that for scheduled tasks
 
-**JSR223Tasklet**.....what is this for? Running SSJS tasklets?
+**JSR223Tasklet** is intended for running tasklets with code written in any [JSR-223](http://en.wikipedia.org/wiki/Scripting_for_the_Java_Platform)-compliant language on the server.
 
 ### Annotations
 **Trigger** - e.g. @Trigger. Simple annotation used for triggered tasks
