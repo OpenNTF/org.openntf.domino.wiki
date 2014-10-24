@@ -1,4 +1,7 @@
 # How to build the ODA
+
+------- Still in progress -------
+
 this is a short description how to build the OpenDominoAPI
 
 ## Installing Required Software
