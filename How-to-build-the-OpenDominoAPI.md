@@ -43,3 +43,7 @@ You need either a installed server and client on your machine or some folders fr
  * Import additional Projects with 'File' > 'Import' > 'General' > 'Existing Projects into Workspace'
   * dominoP2.feature + dominoP2.update to build your dominoP2 repository
   * org.openntf.domino.xsp.update to build your updatesite
+
+## Building the DominoP2Repository
+Maven needs everything in a Repository, it cannot use the files that are installed in the server's or client's program directory. As these files are property of IBM, we cannot distribute them. So you must build your repository yourself.
+ * setup a new Target platform: Go to 'Plugin Development' > 'Target Platform', create a new one, based on 
