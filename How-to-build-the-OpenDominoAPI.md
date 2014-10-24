@@ -2,7 +2,7 @@
 this is a short description how to build the OpenDominoAPI
 
 ## Installing Required Software
-
+This section is for beginners, you can skip this if you already have a working Eclipse installation
 1. Install Eclipse Kepler 
  * Download [Eclipse for RCP and RAP Developers](http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/keplersr2)
  * Extract the ZIP file to `D:\OpenNTF\eclipse` (or any other folder you want)
@@ -24,6 +24,11 @@ You need either a installed server and client on your machine or some folders fr
  Now you have an Eclipse where you can start developing XSP-plugins
  (Of course you can point to an existing Notes/Domino installation on the same machine)
 
-
-4 Install GIT
+4 Install GIT and clone the ODA
  * Download [SourceTree](http://www.sourcetreeapp.com/) (or any other GIT tool) 
+ * Install SourceTree: You do not need to create a bitbucket account or add a SSH key in this step.
+ * Add a new project archive
+  * Source URL: https://github.com/OpenNTF/org.openntf.domino.git
+  * Dest Path: D:\OpenNTF\org.openntf.domino
+  * Add a secondary remote origin: https://github.com/rpraml/org.openntf.domino
+ * check out a working commit -- TODO --
