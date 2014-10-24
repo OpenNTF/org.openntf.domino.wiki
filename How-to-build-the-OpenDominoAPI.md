@@ -24,11 +24,22 @@ You need either a installed server and client on your machine or some folders fr
  Now you have an Eclipse where you can start developing XSP-plugins
  (Of course you can point to an existing Notes/Domino installation on the same machine)
 
-4 Install GIT and clone the ODA
+4. Configure Maven/Tycho in Eclipse
+ * Add the "Luna" repository. Goto 'Help' > 'Install new Software' > 'Add': http://download.eclipse.org/releases/luna/ otherwise, you cannot install Maven for eclipse. See also [here](http://stackoverflow.com/questions/24479109/maven-for-eclipse-1-5-0-plugin-cannot-be-installed-under-kepler)
+ * Goto 'Help' > 'Eclipse Marketplace'. Search for "Maven Integration for Eclipse (Luna and newer) 1.5".
+ * In Window\Preferences menu, select 'Maven' > 'Discovery' > 'Open Catalog' and install "Tycho Configurator"
+
+5. Install GIT and clone the ODA
  * Download [SourceTree](http://www.sourcetreeapp.com/) (or any other GIT tool) 
  * Install SourceTree: You do not need to create a bitbucket account or add a SSH key in this step.
  * Add a new project archive
   * Source URL: https://github.com/OpenNTF/org.openntf.domino.git
   * Dest Path: D:\OpenNTF\org.openntf.domino
-  * Add a secondary remote origin: https://github.com/rpraml/org.openntf.domino
+  * Add additonal remote origins: (e.g. https://github.com/rpraml/org.openntf.domino)
  * check out a working commit -- TODO --
+
+## Importing projects into Eclipse
+ * Select 'File' > 'Import' > 'Maven' > 'Existing Maven Projects'. Select the folder `D:\OpenNTF\org.openntf.domino`. Import all maven projects
+ * Import additional Projects with 'File' > 'Import' > 'General' > 'Existing Projects into Workspace'
+  * dominoP2.feature + dominoP2.update to build your dominoP2 repository
+  * org.openntf.domino.xsp.update to build your updatesite
