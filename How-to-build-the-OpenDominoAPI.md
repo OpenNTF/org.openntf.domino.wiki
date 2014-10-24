@@ -46,4 +46,10 @@ You need either a installed server and client on your machine or some folders fr
 
 ## Building the DominoP2Repository
 Maven needs everything in a Repository, it cannot use the files that are installed in the server's or client's program directory. As these files are property of IBM, we cannot distribute them. So you must build your repository yourself.
- * setup a new Target platform: Go to 'Plugin Development' > 'Target Platform', create a new one, based on 
+ * setup a new Target platform: Go to 'Plugin Development' > 'Target Platform', create a new one, based on "Notes Install Target"
+ * Add the folder '${domino_rcp_target}', '${domino_shared_target}' and 'D:\OpenNTF\client\framework\shared\eclipse\plugins' (Type: Installation)
+ * If you did not specify a Domino Data directory in step 3, remove folders pointing to this.
+ * Change the name to "Maven P2 Target" or something similar
+ * After reload, you should be able to build the "dominoP2.update" project (right click: site.xml / Plugin-Developement / Build site)
+
+
