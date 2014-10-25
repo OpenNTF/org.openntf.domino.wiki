@@ -1,0 +1,21 @@
+The OpenNTF Domino API contains a new package called org.openntf.domino.big.impl with two new classes called  NoteCoordinate and NoteList. Like most of the other prototypes in the .big package, these classes are used to define objects working across NSFs.
+
+Generally, Domino developers understand the concept of a UniversalID or UNID that uniquely identifies a Document in all replica instances of an NSF. UNIDs are 32-character hex Strings, which means they contain 128-bits of information. UNIDs are generally assigned by Domino at the time of a Document's creation, and indeed the second 64-bits of information in the UNID are the timestamp that is used for the @Created formula.
+
+Domino developers also understand the concept of a ReplicaID that uniquely identifies a Database across a domain. ReplicaIDs are 16-character hex String, which means they contain 64-bits of information and they are again the timestamp for the creation of the first replica instance of an NSF.
+
+The ODA extends the notion of the system-generated UNID to also allow the use of any Serializable object as a Document key within a Database. By using Database.getDocumentWithKey(Serializable), a developer can get a Document who's UNID is the hex representation of the 128-bit MD5 hash of the of the Serializable argument. 
+
+Consider that a UNID represents a Document uniquely within a Database, and a ReplicaID represents a Database uniquely within an enterprise, then the combination of ReplicaID and UNID can identify a Document across the enterprise. The ODA refers to this as a MetaversalID, and includes convenience methods like Session.getDocumentByMetaversalID(String server, String id)
+
+But since the ID in this case is a 48-character String, it's quite a cumbersome key to use in many cases. And since it's only hex characters, we are only storing 64-bits + 128-bits of information, yet taking 384-bits to do it.
+
+The NoteCoordinate instead breaks the metaversal ID into 3 components: the ReplicaID, the first half of the UNID (the ["File" part](http://www-12.lotus.com/ldd/doc/domino_notes/8.5.3/api853ug.nsf/85255d56004d2bfd85255b1800631684/00d000c1005800c985255e0e00726863?OpenDocument)) and the second half of the UNID (the ["Note" part](http://www-12.lotus.com/ldd/doc/domino_notes/8.5.3/api853ug.nsf/85255d56004d2bfd85255b1800631684/00d000c1005800c985255e0e00726863?OpenDocument).) Since each of these components has 64-bits of information, we can represent the 3 as unsigned Java long primitives, making the NoteCoordinate both extremely compact as an Object that simply has 3 longs (8-bytes each) and easy to serialize by converting each of those longs to an 8-byte array in a ByteStream.
+
+Why a "NoteCoordinate?" You can think of each of these longs as an number representing a point in space; X, Y and Z coordinates, if you will. When you think of a NoteCoordinate, you can think of a cosmic address in your enterprise space that uniquely identifies a Document as a single point in all the vastness of your enterprise.
+
+What then is a NoteList? It's an ordered set of these NoteCoordinates. Again, because the NoteCoordinates are a fixed size and easily serializable, we can also easily serialize a list of them. 10 NoteCoordinates can be written to a byte[240] buffer very easily. And since Java provides many ways to work with byte buffers through both the .io and .nio packages, the options are considerable.
+
+It's important to remember that a NoteList is not like a Domino View or a DocumentCollection. These can only represent lists of content within a single NSF. A NoteList represents a set of unique Document addresses *across the enterprise.*
+
+Both the NoteCoordinate and the NoteList are integral to the design of the .graph2 package in the ODA. Since graph2 allows for the creation of Graphs that span across multiple NSFs and multiple servers, it's possible for Edges to point to any document storage container in the enterprise. So having a specific address for these targets that is fast and compact is critical.
