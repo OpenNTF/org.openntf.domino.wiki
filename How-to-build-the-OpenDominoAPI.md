@@ -1,11 +1,12 @@
-# How to build the ODA
-
-------- Still in progress -------
-
-this is a short description how to build the OpenDominoAPI
+This is a short description how to build the OpenDominoAPI. It describes how to 
+* install Eclipse
+* checkout a branch
+* build the dominoP2-Repository needed for maven
+* build the ODA with maven
 
 ## Installing Required Software
 This section is for beginners, you can skip this if you already have a working Eclipse installation
+
 1. Install Eclipse Kepler 
  * Download [Eclipse for RCP and RAP Developers](http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/keplersr2)
  * Extract the ZIP file to `D:\OpenNTF\eclipse` (or any other folder you want)
@@ -50,9 +51,15 @@ You need either a installed server and client on your machine or some folders fr
 ## Building the DominoP2Repository
 Maven needs everything in a Repository, it cannot use the files that are installed in the server's or client's program directory. As these files are property of IBM, we cannot distribute them. So you must build your repository yourself.
  * setup a new Target platform: Go to 'Plugin Development' > 'Target Platform', create a new one, based on "Notes Install Target"
- * Add the folder '${domino_rcp_target}', '${domino_shared_target}' and 'D:\OpenNTF\client\framework\shared\eclipse\plugins' (Type: Installation)
- * If you did not specify a Domino Data directory in step 3, remove folders pointing to this.
+ * Delete the '${rcp_data}\applications\eclipse' entry. Now there should be one entry '${rcp_target}' with ~500 plugins.
+ * Now, add these folders in the given order, otherwise you may get signature problems. (Type is Installation)
+  * `D:\OpenNTF\client\framework\shared\eclipse\plugins`
+  * `D:\OpenNTF\server\osgi\rcp\eclipse\plugins`
+  * `D:\OpenNTF\server\osgi\shared\eclipse\plugins`
  * Change the name to "Maven P2 Target" or something similar
  * After reload, you should be able to build the "dominoP2.update" project (right click: site.xml / Plugin-Developement / Build site)
+ * Now send a prayer and run the "domino/dominoInstall.launch"
+
+If everything works, you should have an updatesite now...
 
 
