@@ -20,9 +20,9 @@ This section is for beginners, you can skip this if you already have a working E
 3. Configuring the XPages SDK
 
  You need either a installed server and client on your machine or some folders from an existing installation. Here I describe which folders are to copy as my test machine has no installed notes/domino 9. Of course you can directly point to your server directory. This means: IF you have a SERVER AND CLIENT installed on your machine, DON'T COPY THESE FOLDERS!
-  * Copy the folder `%SERVER_PROGDIR\osgi` to `D:\OpenNTF\server\osgi`
-  * Copy the folder `%CLIENT_PROGRAM\osgi` to `D:\OpenNTF\client\osgi`
-  * Copy the folder `%CLIENT_PROGRAM\framework` to `D:\OpenNTF\client\framework`
+  * Copy the folder `%CLIENT_PROGRAM%\framework` to `D:\OpenNTF\client\framework`
+  * Copy the folder `%CLIENT_PROGRAM%\osgi` to `D:\OpenNTF\client\osgi`
+  * Copy the folder `%SERVER_PROGDIR%\osgi` to `D:\OpenNTF\server\osgi`
   * In Eclipse, goto 'Window' > 'Preferences' > 'XPages SDK' . Select the Installation folders `D:\OpenNTF\client` and `D:\OpenNTF\server`. Data folders may stay empty. Check 'Automatically create JRE'
   * In Preferences menu, select 'Plug-in Development' > 'Target Platform' and add two Target Platforms based on Template 'Domino Install Target' and 'Notes Install Target'
 
@@ -57,6 +57,8 @@ Maven needs everything in a Repository, it cannot use the files that are install
   * `D:\OpenNTF\client\framework\shared\eclipse\plugins`
   * `D:\OpenNTF\server\osgi\rcp\eclipse\plugins`
   * `D:\OpenNTF\server\osgi\shared\eclipse\plugins`
+
+  **The Order is VERY VERY important.** Client must be first, because IBM ships a wrongly signed schema/ExtensionBundle.exsd file with the server's com.ibm.commons package!
  * Change the name to "Maven P2 Target" or something similar
  * After reload, you should be able to build the "dominoP2.update" project (right click: site.xml / Plugin-Developement / Build site)
  * Now send a prayer to heaven and run the "domino/dominoInstall.launch"
