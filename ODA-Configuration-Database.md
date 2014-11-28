@@ -1,4 +1,6 @@
-Skype summary from Nov-28/2014
+This is only a summary of the Skype discussion from Nov-28/2014
+
+Consider all information on this site with reservation!
 
 ## XOTS
 
