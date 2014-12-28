@@ -4,3 +4,4 @@
 - Some data is useless without the addition of a C-API hook, such as <code>TIMEDATE</code> and <code>NSFCompiledFormula</code>.
 - It appears that old databases did not use LMBCS for string storage. It may be best to add a setter to <code>AbstractStruct</code> to indicate whether generic strings are treated as ASCII or LMBCS (which may also effect the presence of buffer bytes for word barriers). The trick here would be determining when a document's structure is old enough to warrant this treatment.
 - Most instances of byte[] should probably be replaced with ByteBuffer.
+- The DXL item subtypes (<code>DXLItemNumber</code>, etc.) should have corresponding <code>NSFItem*</code> interfaces.
