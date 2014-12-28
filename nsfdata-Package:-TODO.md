@@ -3,3 +3,4 @@
 - Most variable elements do not yet have setters.
 - Some data is useless without the addition of a C-API hook, such as <code>TIMEDATE</code> and <code>NSFCompiledFormula</code>.
 - It appears that old databases did not use LMBCS for string storage. It may be best to add a setter to <code>AbstractStruct</code> to indicate whether generic strings are treated as ASCII or LMBCS (which may also effect the presence of buffer bytes for word barriers).
+- Most instances of byte[] should probably be replaced with ByteBuffer.
