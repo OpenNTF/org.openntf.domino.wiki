@@ -28,3 +28,13 @@ Structs
 The <code>structs</code> package contains wrappers for many of the structs from the Notes C API. These classes use [Javolution](http://javolution.org)'s <code>javolution.io.Struct</code> base class and use <code>java.nio.ByteBuffer</code> for backing storage. Due to this setup, they are intended to be independent of the actual storage mechanism for the data, whether DXL or a future native-C adapter.
 
 The struct classes themselves are mostly strict representations of the underlying C structs, but provide Enum versions for fields when possible and have built-in support for any variable-length data that may follow the structure.
+
+Each class can be instantiated using the empty constructor, but should then be initialized using either <code>init()</code>, which will allocate a new backing buffer, or <code>init(ByteBuffer)</code>, which will use an existing buffer for the data. Most struct components should be accessed using the Javolution standard idiom, e.g.:
+
+    VIEW_TABLE_FORMAT format = new VIEW_TABLE_FORMAT();
+    format.init();
+    format.Columns.set(1);
+
+When possible, Enum-friendly components have getters and setters (eventually) to access their values in a safe way. In these cases, the struct member is marked as Deprecated with a reference to the method to use. Similarly, variable data elements (name strings, file data, etc.) are accessed via getters and setters.
+
+Some logically-related structs also have convenience classes to deal with them as a whole, such as <code>CDResourceFile</code> and <code>ViewFormat</code>.
