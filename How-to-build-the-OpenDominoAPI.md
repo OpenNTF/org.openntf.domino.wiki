@@ -1,25 +1,26 @@
-This is a short description how to build the OpenDominoAPI. It describes how to 
+This is a short description how to build the OpenNF Domino API. It describes how to:
 * install Eclipse
 * checkout a branch
-* build the dominoP2-Repository needed for maven
-* build the ODA with maven
+* build the ODA with Maven
 
-## Installing Required Software
-This section is for beginners, you can skip this if you already have a working Eclipse installation
+Installing Required Software
+----------------------------
 
-1. Install Eclipse Kepler 
+This section is for beginners; you can skip this if you already have a working Eclipse installation.
+
+1. Install Eclipse Kepler or above
  * Download [Eclipse for RCP and RAP Developers](http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/keplersr2)
  * Extract the ZIP file to `D:\OpenNTF\eclipse` (or any other folder you want)
  * Open Eclipse, specify a workspace directory (e.g. `D:\OpenNTF\workspace`)
 
-2. Install the XPages SDK
+2. (Optional) Install the XPages SDK
  * Download the [XPages SDK](http://www.openntf.org/main.nsf/project.xsp?r=project/XPages%20SDK%20for%20Eclipse%20RCP/releases/B6ADC46F6BC7340586257B4B005F0FF5)
  * In Eclipse goto 'Help' > 'Install new Software', select 'Add' > 'Archive' and select the downloaded 'XPagesSDK1.1.zip'
  * Install the Feature that is contained in the zip archive and restart eclipse
 
-3. Configuring the XPages SDK
+3. (Optional) Configuring the XPages SDK
 
- You need either a installed server and client on your machine or some folders from an existing installation. Here I describe which folders are to copy as my test machine has no installed notes/domino 9. Of course you can directly point to your server directory. This means: IF you have a SERVER AND CLIENT installed on your machine, DON'T COPY THESE FOLDERS!
+ You need either a installed server and client on your machine or some folders from an existing installation. Here I describe which folders are to copy as my test machine has no installed Notes/Domino 9. Of course you can directly point to your server directory. This means: IF you have a SERVER AND CLIENT installed on your machine, DON'T COPY THESE FOLDERS!
   * Copy the folder `%CLIENT_PROGRAM%\framework` to `D:\OpenNTF\client\framework`
   * Copy the folder `%CLIENT_PROGRAM%\osgi` to `D:\OpenNTF\client\osgi`
   * Copy the folder `%SERVER_PROGDIR%\osgi` to `D:\OpenNTF\server\osgi`
@@ -36,60 +37,74 @@ This section is for beginners, you can skip this if you already have a working E
 
 5. Install GIT and clone the ODA
  * Download [SourceTree](http://www.sourcetreeapp.com/) (or any other GIT tool) 
- * Install SourceTree: You do not need to create a bitbucket account or add a SSH key in this step.
+ * Install SourceTree: You do not need to create a Bitbucket account or add a SSH key in this step.
  * Add a new project archive
-  * Source URL: https://github.com/OpenNTF/org.openntf.domino.git
-  * Dest Path: D:\OpenNTF\org.openntf.domino
-  * Add additonal remote origins: (e.g. https://github.com/rpraml/org.openntf.domino)
- * check out a working commit -- TODO --
+ * Source URL: https://github.com/OpenNTF/org.openntf.domino.git
+ 	* Note: currently, the `master` branch is not Maven-ized. Choose one of the other branches, such as `nathan`, `paul_new`, or `jesse`
+ * Dest Path: D:\OpenNTF\org.openntf.domino
+ * (Optional) Add additonal remote origins: (e.g. https://github.com/rpraml/org.openntf.domino)
+ * Check out a working commit -- TODO --
 
-## Importing projects into Eclipse
- * Select 'File' > 'Import' > 'Maven' > 'Existing Maven Projects'. Select the folder `D:\OpenNTF\org.openntf.domino`. Import all maven projects. If some projects are greyed out, delete it from your eclipse workspace first.
+Importing Projects Into Eclipse
+-------------------------------
 
-## Building the DominoP2Repository
-Maven needs everything in a Repository, it cannot use the files that are installed in the server's or client's program directory. As these files are property of IBM, we cannot distribute them. So you must build your repository yourself.
+Select 'File' > 'Import' > 'Maven' > 'Existing Maven Projects'. Select the folder `D:\OpenNTF\org.openntf.domino`. Import all maven projects. If some projects are greyed out, delete those from your Eclipse workspace first.
 
- * Import additional Projects with 'File' > 'Import' > 'General' > 'Existing Projects into Workspace'
-  Select dominoP2.feature + dominoP2.update to build your dominoP2 repository
- * setup a new Target platform: Go to 'Plugin Development' > 'Target Platform', create a new one, based on "Notes Install Target"
- * Delete the '${rcp_data}\applications\eclipse' entry. Now there should be one entry '${rcp_target}' with ~500 plugins.
- * Now, add these folders in the given order, otherwise you may get signature problems. (Type is Installation)
-  * `D:\OpenNTF\client\framework\shared\eclipse\plugins`
-  * `D:\OpenNTF\server\osgi\rcp\eclipse\plugins`
-  * `D:\OpenNTF\server\osgi\shared\eclipse\plugins`
+Downloading and Configuring the IBM Domino Update Site
+------------------------------------------------------
 
-  **The Order is VERY VERY important.** Client must be first, because IBM ships a wrongly signed schema/ExtensionBundle.exsd file with the server's com.ibm.commons package!
- * Change the name to "Maven P2 Target" or something similar
- * After reload, you should be able to build the "dominoP2.update" project (right click: site.xml / Plugin-Developement / Build site)
- * Now send a prayer to heaven and run the "domino/dominoInstall.launch"
- * You may have to create the file `%USERPROFILE%\.m2\settings.xml` with the following content:
+To build the project, Maven requires access to Domino plugins in a usable format. IBM has provided [a downloadable update site on OpenNTF](http://openntf.org/main.nsf/project.xsp?r=project/IBM%20Domino%20Update%20Site%20for%20Build%20Management) to serve this need. To set it up, download the latest release and extract it to a known path on your computer, such as `D:\OpenNTF\IBMUpdateSite`.
 
-> 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
-    <localRepository>C:\Users\praml\.m2\repository</localRepository>
-    <pluginGroups />
-    <proxies />
-    <servers />
-    <mirrors />
-    <profiles>
-        <profile>
-            <id>default</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <properties>
-                <notes-platform>file:///D:\Daten\GitHub\java\openntf\dominoP2.update</notes-platform>
-            </properties>
-        </profile>
-    </profiles>
-</settings>
-```
-(Adjust the paths accordingly)
+Next, configure your local Maven `settings.xml` to specify a property in the current profile named `notes-platform` that points to this directory (the one containing `artifacts.jar`). For example:
 
-If everything works, you should have a working updatesite now
+	<?xml version="1.0"?>
+    <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+        <profiles>
+            <profile>
+                <id>main</id>
+                <properties>
+                    <notes-platform>file://D:/OpenNTF/IBMUpdateSite</notes-platform>
+                </properties>
+            </profile>
+        </profiles>
+        <activeProfiles>
+            <activeProfile>main</activeProfile>
+        </activeProfiles>
+    </settings>
 
+This settings file is located in the `.m2` directory of your home directory. Using Eclipse, it can be accessed from a link in the Preferences:
 
+![](Eclipse-Maven-Config.png)
+
+If you did not install the XPages SDK as above, you will also need to configure Eclipse to point to this update site in the Target Platform. This can be accomplished by editing the current Target Platform (or creating a new active one) and adding the downloaded folder as a "Directory" type location:
+
+![](Target-Platform.png)
+
+Required Java Versions and Environments
+---------------------------------------
+
+Currently, several components of the API require Java 6 to compile and will throw compilation errors relating to abstract methods if compiled with a newer version. On Windows, the JRE that ships with Notes and Domino (found in the `jvm` folder in the Notes/Domino installation directory) will suit. On Mac OS X, [Apple's Java runtime](https://support.apple.com/kb/dl1572?locale=en_US) is Java 6 and will still function on recent OS releases.
+
+If you did not install the XPages SDK as above, you will also need to create a JRE named specifically `XPages Domino JRE`, pointing to the Java 6 runtime:
+
+![](XPages-Domino-JRE.png)
+
+Additionally, this runtime should be marked as the default Execution Environment for JavaSE-1.6:
+
+![](Execution-Environment.png)
+
+When running the Maven build from the command line, it is similarly important to run Maven using the Java 6 JRE. For example (on Mac OS X):
+
+	$ export JAVA_HOME=/System/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home
+    $ mvn install
+
+Building and Accessing the API
+------------------------------
+
+Once the build environment is configured, the API can be built and packaged by running a Maven install, either from the command line via `mvn install` or via the "Run As" menu when right-clicking the `domino` project in Eclipse:
+
+![](Maven-Install.png)
+
+If the build is successful, an update site suitable for importing into an Update Site NSF or installing in Designer directly will be available as:
+
+ * org.openntf.domino/domino/org.openntf.domino.updatesite/target/site
