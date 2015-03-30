@@ -109,6 +109,8 @@ If the build is successful, an update site suitable for importing into an Update
 
  * org.openntf.domino/domino/org.openntf.domino.updatesite/target/site
 
+Note: it is important to **not** build using the normal Eclipse mechanism of opening the site.xml file in the update site and using the "Build" button. Unfortunately, this is a limitation of Eclipse's interaction with Maven.
+
 Eclipse Maven Errors
 --------------------
 
