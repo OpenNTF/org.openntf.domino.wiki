@@ -108,3 +108,8 @@ Once the build environment is configured, the API can be built and packaged by r
 If the build is successful, an update site suitable for importing into an Update Site NSF or installing in Designer directly will be available as:
 
  * org.openntf.domino/domino/org.openntf.domino.updatesite/target/site
+
+Eclipse Maven Errors
+--------------------
+
+In a fresh Eclipse installation, after importing the Maven projects, it is possible that it will complain about missing lifecycle connectors. To fix this, hover over each error it mentions in the `pom.xml` files and choose the quick fix that searches for lifecycle connectors, then follow the installation process.
