@@ -30,10 +30,10 @@ if you just want to compile the plugin.
  * Set the JAVA_HOME environment variable to the JDK path
 
 5. Check Installation
- * Open a "Git Bash" and check if the following commands are working
- ** `git`
- ** `echo $JAVA_HOME` should report a path like C:\Program Files\Java\jdk1.8.0_40
- ** `mvn`
+ * Open a "Git Bash" and check if the following commands are working:
+    * `git`
+    * `echo $JAVA_HOME` should report a path like C:\Program Files\Java\jdk1.8.0_40
+    * `mvn`
 
 6. Optional: Install Sourcetree
  * Download [SourceTree](http://www.sourcetreeapp.com/) (or any other GIT tool) 
@@ -53,7 +53,8 @@ Importing Projects Into Eclipse
 -------------------------------
 
 Select 'File' > 'Import' > 'Maven' > 'Existing Maven Projects'. Select the folder `D:\OpenNTF\org.openntf.domino`. Import all maven projects. If some projects are greyed out, delete those from your Eclipse workspace first.
-**Recommend:** Use `[groupId].[artifactId]` as "Name Template" EVERY time when importing Maven Projects.
+
+**Recommended:** Use `[groupId].[artifactId]` as "Name Template" EVERY time when importing Maven Projects.
 
 
 TODO: The following steps must be reviewed, they are probably obsolete
