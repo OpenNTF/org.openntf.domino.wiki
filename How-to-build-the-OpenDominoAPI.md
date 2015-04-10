@@ -9,33 +9,34 @@ Installing Required Software
 This section is for beginners; you can skip this if you already have a working Eclipse installation.
 
 1. Install Eclipse Kepler or above
- * Download [Eclipse for RCP and RAP Developers](http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/keplersr2)
+ * Download [Eclipse](http://www.eclipse.org/downloads/packages/) (IDE for Java Developers)
  * Extract the ZIP file to `D:\OpenNTF\eclipse` (or any other folder you want)
  * Open Eclipse, specify a workspace directory (e.g. `D:\OpenNTF\workspace`)
 
-2. (Optional) Install the XPages SDK
- * Download the [XPages SDK](http://www.openntf.org/main.nsf/project.xsp?r=project/XPages%20SDK%20for%20Eclipse%20RCP/releases/B6ADC46F6BC7340586257B4B005F0FF5)
- * In Eclipse goto 'Help' > 'Install new Software', select 'Add' > 'Archive' and select the downloaded 'XPagesSDK1.1.zip'
- * Install the Feature that is contained in the zip archive and restart eclipse
+There is no XPages SDK required anymore. You also don't need a Notes/Domino installation anymore
+if you just want to compile the plugin
 
-3. (Optional) Configuring the XPages SDK
+2. Install GIT
+ * Download [GIT for Windows](http://git-scm.com/download/win)
 
- You need either a installed server and client on your machine or some folders from an existing installation. Here I describe which folders are to copy as my test machine has no installed Notes/Domino 9. Of course you can directly point to your server directory. This means: IF you have a SERVER AND CLIENT installed on your machine, DON'T COPY THESE FOLDERS!
-  * Copy the folder `%CLIENT_PROGRAM%\framework` to `D:\OpenNTF\client\framework`
-  * Copy the folder `%CLIENT_PROGRAM%\osgi` to `D:\OpenNTF\client\osgi`
-  * Copy the folder `%SERVER_PROGDIR%\osgi` to `D:\OpenNTF\server\osgi`
-  * In Eclipse, goto 'Window' > 'Preferences' > 'XPages SDK' . Select the Installation folders `D:\OpenNTF\client` and `D:\OpenNTF\server`. Data folders may stay empty. Check 'Automatically create JRE'
-  * In Preferences menu, select 'Plug-in Development' > 'Target Platform' and add two Target Platforms based on Template 'Domino Install Target' and 'Notes Install Target'
+3. Install Maven
+ * Download [Maven](https://maven.apache.org/download.cgi) (binary-zip)
+ * Extract the content of the ZIP file to `D:\OpenNTF\maven` (or any other folder you want)
+   There should be a `D:\OpenNTF\maven\bin` folder now
+ * Add this folder to your Windows PATH environment variable
 
- Now you have an Eclipse where you can start developing XSP-plugins
- (Of course you can point to an existing Notes/Domino installation on the same machine)
+4. Install Java JDK
+* JRE is not sufficient for building 
+* Download a [JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (JDK-7 is prefered)
+ * Set the JAVA_HOME environment variable to the JDK path
 
-4. Configure Maven/Tycho in Eclipse
- * Add the "Luna" repository. Goto 'Help' > 'Install new Software' > 'Add': http://download.eclipse.org/releases/luna/ otherwise, you cannot install Maven for eclipse. See also [here](http://stackoverflow.com/questions/24479109/maven-for-eclipse-1-5-0-plugin-cannot-be-installed-under-kepler)
- * Goto 'Help' > 'Eclipse Marketplace'. Search for "Maven Integration for Eclipse (Luna and newer) 1.5".
- * In Window\Preferences menu, select 'Maven' > 'Discovery' > 'Open Catalog' and install "Tycho Configurator"
+5. Check Installation
+ * Open a "Git Bash" and check if the following commands are working
+ ** `git`
+ ** `echo $JAVA_HOME` should report a path like C:\Program Files\Java\jdk1.8.0_40
+ ** `mvn`
 
-5. Install GIT and clone the ODA
+6. Optional: Install Sourcetree
  * Download [SourceTree](http://www.sourcetreeapp.com/) (or any other GIT tool) 
  * Install SourceTree: You do not need to create a Bitbucket account or add a SSH key in this step.
  * Add a new project archive
@@ -45,11 +46,18 @@ This section is for beginners; you can skip this if you already have a working E
  * (Optional) Add additonal remote origins: (e.g. https://github.com/rpraml/org.openntf.domino)
  * Check out a working commit -- TODO --
 
+Now you can start to build.
+
+TODO: Describe how
+
 Importing Projects Into Eclipse
 -------------------------------
 
 Select 'File' > 'Import' > 'Maven' > 'Existing Maven Projects'. Select the folder `D:\OpenNTF\org.openntf.domino`. Import all maven projects. If some projects are greyed out, delete those from your Eclipse workspace first.
+**Recommend:** Use `[groupId].[artifactId]` as "Name Template" EVERY time when importing Maven Projects.
 
+
+TODO: The following steps must be reviewed, they are probably obsolete
 Downloading and Configuring the IBM Domino Update Site
 ------------------------------------------------------
 
