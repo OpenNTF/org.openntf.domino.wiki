@@ -9,12 +9,12 @@ Installing Required Software
 This section is for beginners; you can skip this if you already have a working Eclipse installation.
 
 1. Install Eclipse Kepler or above
- * Download [Eclipse](http://www.eclipse.org/downloads/packages/) (IDE for Java Developers)
+ * Download [Eclipse](http://www.eclipse.org/downloads/packages/) (Luna, IDE for Java Developers recommended)
  * Extract the ZIP file to `D:\OpenNTF\eclipse` (or any other folder you want)
  * Open Eclipse, specify a workspace directory (e.g. `D:\OpenNTF\workspace`)
 
 There is no XPages SDK required anymore. You also don't need a Notes/Domino installation anymore
-if you just want to compile the plugin
+if you just want to compile the plugin.
 
 2. Install GIT
  * Download [GIT for Windows](http://git-scm.com/download/win)
@@ -26,8 +26,7 @@ if you just want to compile the plugin
  * Add this folder to your Windows PATH environment variable
 
 4. Install Java JDK
-* JRE is not sufficient for building 
-* Download a [JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (JDK-7 is prefered)
+ * JRE is not sufficient for building, so download a [JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (JDK-7 is prefered)
  * Set the JAVA_HOME environment variable to the JDK path
 
 5. Check Installation
