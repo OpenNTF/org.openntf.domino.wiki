@@ -25,4 +25,4 @@ Note, at the moment there will be build errors - it cannot find anything to hand
 Also, you will see errors in various plugins for "Conflicting lifecycle mapping metadata (project packaging type=bundle)". But the plugins will still be selected for your OSGi Framework Configuration - if you're using that remember to go to it and remember to click Debug to launch the new configuration.
 
 ## Outstanding issues
-Eclipse is not picking up org.openntf.formula for the OSGi Configuration for some reason. Still trying to track down why.
+org.openntf.domino.xsp still has dependency issues for graph, and on from there. Struggling to solve that at the moment
