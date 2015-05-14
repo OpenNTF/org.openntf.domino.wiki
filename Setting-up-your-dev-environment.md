@@ -52,11 +52,19 @@ For future builds you can change into the domino/ folder and use the "core" or "
 
 ## Coding in Eclipse
 
-Now you're ready to get the projects into Eclipse. Right-click and choose Import..., then select Existing Maven Projects. Navigate to the top-level folder. Choose all the projects. Because of inter-relationships, you cannot choose a name template in the Advanced area, so best to use a separate working set. 
+Now you're ready to get the projects into Eclipse. Right-click and choose Import..., then select "Existing **Maven** Projects". Navigate to the top-level folder. Choose all the projects. You should also select [GroupId].[ArtifactId] as Name-template in the advanced section. (This will only work if there are no name clashes in your workspace, so you might have to remove all org.openntf.* projects before)
+
+**Important:** When you import the project the first time, eclipse prompts up to install additional plugins. 
+
+**Wait until wokspace build is completed**. You see the progress in the lower right corner. Do not confirm this dialog while the workspace build is running. (you may stick in an endless loop)
+After confirming, follow the install instructions.
 
 Note, at the moment there will be build errors - it cannot find anything to handle "Execution prepare" in ci plugins and cannot find anything to handle e.g. "Execution com.ibm.commons" etc. in thirdparty.
 
 Also, you will see errors in various plugins for "Conflicting lifecycle mapping metadata (project packaging type=bundle)". But the plugins will still be selected for your OSGi Framework Configuration - if you're using that remember to go to it and remember to click Debug to launch the new configuration.
+
+(Recommended Eclipse version: 
+http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/lunasr2)
 
 ## Outstanding issues
 org.openntf.domino.xsp still has dependency issues for graph, and on from there. Struggling to solve that at the moment
