@@ -71,7 +71,7 @@ Next, configure your local Maven `settings.xml` to specify a property in the cur
             <profile>
                 <id>main</id>
                 <properties>
-                    <notes-platform>file://D:/OpenNTF/IBMUpdateSite</notes-platform>
+                    <notes-platform>file:///D:/OpenNTF/IBMUpdateSite</notes-platform>
                 </properties>
             </profile>
         </profiles>
